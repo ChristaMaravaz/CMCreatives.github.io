@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my valentine? 💝</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ad0505 0%, #f00404 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: pink;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 
+          TO ADD HER PICTURE AS BACKGROUND:
+          1. Save her image in the same folder as index.html (e.g., "girlfriend.jpg")
+          2. Uncomment the lines below and update the image filename
+        */
+
+        /*
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('girlfriend.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.15;
+            z-index: 0;
+        }
+        */
+
+        .content {
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .question {
+            font-size: 2rem;
+            color: #e91e1e;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .gif-container {
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .gif-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #be0505 0%, #e02f46 100%);
+            color: white;
+            min-width: 120px;
+        }
+
+        .yes-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(245, 87, 108, 0.4);
+        }
+
+        .yes-btn:active {
+            transform: translateY(0);
+        }
+
+        .no-btn {
+            background: #e0e0e0;
+            color: #666;
+            min-width: 100px;
+        }
+
+        .no-btn:hover {
+            background: #d0d0d0;
+            transform: translateY(-2px);
+        }
+
+        .success-message {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-message h2 {
+            font-size: 2rem;
+            color: #e91e63;
+            margin-bottom: 10px;
+        }
+
+        .success-message p {
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .language-selector {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .language-selector label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-right: 10px;
+        }
+
+        .language-selector select {
+            padding: 8px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+
+        .language-selector select:focus {
+            outline: none;
+            border-color: #e91e63;
+        }
+
+        footer {
+            background: #f5f5f5;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .content {
+                padding: 30px 20px;
+            }
+
+            .question {
+                font-size: 1.5rem;
+            }
+
+            .gif-container {
+                max-width: 250px;
+            }
+
+            button {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+
+            .success-message h2 {
+                font-size: 1.5rem;
+            }
+
+            .success-message p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .question {
+                font-size: 1.3rem;
+            }
+
+            .gif-container {
+                max-width: 200px;
+            }
+
+            .buttons {
+                gap: 15px;
+            }
+
+            button {
+                padding: 10px 20px;
+                font-size: 0.95rem;
+            }
+
+            .yes-btn {
+                min-width: 100px;
+            }
+
+            .no-btn {
+                min-width: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="content">
+            <h1 id="question" class="question">Will you be my valentine? 💕</h1>
+            
+            <div class="gif-container">
+                <img id="gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMXJ5dWtqbWd1dWIyNGp0ZnNnajN5aHV0Nm56cnBmcGhhcmtrZTdlZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/UMon0fuimoAN9ueUNP/giphy.gif" alt="flowers">
+            </div>
+
+            <div id="buttons" class="buttons">
+                <button id="yesBtn" class="yes-btn">Yes! 💖</button>
+                <button id="noBtn" class="no-btn">No</button>
+            </div>
+
+            <div id="message" class="success-message">
+                <h2>Yay! I'm so happy! 🎉💕</h2>
+                <p>See you soon! 😊</p>
+            </div>
+
+            <div class="language-selector">
+                <label for="language">Language:</label>
+                <select id="language">
+                    <option value="english">English</option>
+                    <option value="shona">Shona</option>
+                    <option value="ndebele">Ndebele</option>
+                </select>
+            </div>
+        </div>
+
+        <footer>
+            <p>Made with ❤️</p>
+        </footer>
+    </div>
+
+    <script>
+        // Language translations
+        const translations = {
+            english: {
+                question: "Will you be my valentine? 💕",
+                yes: "Yes! 💖",
+                no: "No",
+                noResponses: [
+                    "No",
+                    "Are you sure?",
+                    "Really sure?",
+                    "Think again!",
+                    "Please? 🥺",
+                    "Pretty please?",
+                    "Don't be so mean!",
+                    "You're breaking my heart 💔",
+                    "Give me a chance!",
+                    "I'm begging you!",
+                    "One more chance?",
+                    "Are you absolutely certain?",
+                    "This really hurts...",
+                    "Please reconsider!",
+                    "Okay, let's start over..."
+                ],
+                success: {
+                    title: "Yay! I'm so happy! 🎉💕",
+                    message: "See you soon! 😊"
+                }
+            },
+            shona: {
+                question: "Ungava Valentine wangu here? 💕",
+                yes: "Hongu! 💖",
+                no: "Kwete",
+                noResponses: [
+                    "Kwete",
+                    "Une chokwadi here?",
+                    "Une chokwadi chaizvo here?",
+                    "Funga zvekare!",
+                    "Ndapota? 🥺",
+                    "Ndapota chaizvo?",
+                    "Usave nehutsinye!",
+                    "Uri kundirwadza 💔",
+                    "Ndipewo mukana!",
+                    "Ndiri kukukumbira!",
+                    "Mukana mumwe chete?",
+                    "Une chokwadi chose here?",
+                    "Izvi zvinorwadza...",
+                    "Ndapota funga zvakare!",
+                    "Zvakanaka, ngatitangei patsva..."
+                ],
+                success: {
+                    title: "Yay! Ndiri kufara chaizvo! 🎉💕",
+                    message: "Ndichakuona! 😊"
+                }
+            },
+            ndebele: {
+                question: "Ungaba yiValentine yami yini? 💕",
+                yes: "Yebo! 💖",
+                no: "Hatshi",
+                noResponses: [
+                    "Hatshi",
+                    "Uqinisekile?",
+                    "Uqinisekile sibili?",
+                    "Cabanga futhi!",
+                    "Ngiyacela? 🥺",
+                    "Ngiyacela kakhulu?",
+                    "Ungabi lesihluku!",
+                    "Uyangilimaza 💔",
+                    "Ngiphe ithuba!",
+                    "Ngiyakuncenga!",
+                    "Ithuba elilodwa nje?",
+                    "Uqinisekile ngempela?",
+                    "Lokhu kubuhlungu...",
+                    "Ngiyacela cabanga futhi!",
+                    "Kulungile, asiqaleni kabusha..."
+                ],
+                success: {
+                    title: "Yay! Ngiyathokoza kakhulu! 🎉💕",
+                    message: "Ngizokubona! 😊"
+                }
+            }
+        };
+
+        // GIF URLs
+        const gifs = {
+            initial: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMXJ5dWtqbWd1dWIyNGp0ZnNnajN5aHV0Nm56cnBmcGhhcmtrZTdlZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/UMon0fuimoAN9ueUNP/giphy.gif",
+            no: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZGMxOW9rZG5mOWQ4cjVycmZ5anB6dDY4c3NrY3NhYWZyYzZhbWc1NyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/L95W4wv8nnb9K/giphy.gif",
+            yes: "https://media.giphy.com/media/osjgQPWRx3cac/giphy.gif"
+        };
+
+        // State
+        let currentLanguage = 'english';
+        let noClickCount = 0;
+        let yesButtonSize = 100;
+
+        // Elements
+        const question = document.getElementById('question');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const buttons = document.getElementById('buttons');
+        const message = document.getElementById('message');
+        const gif = document.getElementById('gif');
+        const languageSelect = document.getElementById('language');
+
+        // Update content based on language
+        function updateLanguage() {
+            const lang = translations[currentLanguage];
+            question.textContent = lang.question;
+            yesBtn.textContent = lang.yes;
+            noBtn.textContent = lang.no;
+            
+            const successTitle = message.querySelector('h2');
+            const successMsg = message.querySelector('p');
+            successTitle.textContent = lang.success.title;
+            successMsg.textContent = lang.success.message;
+            
+            // Reset no button text if we're mid-sequence
+            if (noClickCount > 0 && noClickCount < lang.noResponses.length) {
+                noBtn.textContent = lang.noResponses[noClickCount];
+            }
+        }
+
+        // Language selector change
+        languageSelect.addEventListener('change', (e) => {
+            currentLanguage = e.target.value;
+            noClickCount = 0;
+            updateLanguage();
+        });
+
+        // Yes button click
+        yesBtn.addEventListener('click', () => {
+            buttons.style.display = 'none';
+            message.classList.add('show');
+            gif.src = gifs.yes;
+            
+            // Confetti effect (optional - add confetti library if you want)
+            createHearts();
+        });
+
+        // No button click
+        noBtn.addEventListener('click', () => {
+            const lang = translations[currentLanguage];
+            
+            if (noClickCount === 0) {
+                gif.src = gifs.no;
+            }
+            
+            noClickCount++;
+            
+            // Increase yes button size
+            yesButtonSize += 20;
+            yesBtn.style.fontSize = `${1.1 + (noClickCount * 0.1)}rem`;
+            yesBtn.style.padding = `${15 + (noClickCount * 2)}px ${30 + (noClickCount * 3)}px`;
+            
+            // Update no button text
+            if (noClickCount < lang.noResponses.length) {
+                noBtn.textContent = lang.noResponses[noClickCount];
+            } else {
+                // Reset after all responses
+                noClickCount = 0;
+                noBtn.textContent = lang.no;
+                yesBtn.style.fontSize = '1.1rem';
+                yesBtn.style.padding = '15px 30px';
+                gif.src = gifs.initial;
+            }
+            
+            // Make no button move randomly on mobile
+            if (window.innerWidth <= 768) {
+                moveNoButton();
+            }
+        });
+
+        // Move no button randomly (for mobile)
+        function moveNoButton() {
+            const maxX = buttons.offsetWidth - noBtn.offsetWidth - 20;
+            const maxY = 50;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY - maxY/2;
+            
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            
+            setTimeout(() => {
+                noBtn.style.transform = 'translate(0, 0)';
+            }, 1000);
+        }
+
+        // Create floating hearts animation
+        function createHearts() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.textContent = '❤️';
+                    heart.style.position = 'fixed';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = '100%';
+                    heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+                    heart.style.animation = 'floatUp 3s ease-out forwards';
+                    heart.style.zIndex = '1000';
+                    heart.style.pointerEvents = 'none';
+                    
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 100);
+            }
+        }
+
+        // Add CSS animation for floating hearts
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes floatUp {
+                to {
+                    transform: translateY(-100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize
+        updateLanguage();
+    </script>
+</body>
+</html>
